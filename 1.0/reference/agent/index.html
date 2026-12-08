@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -992,37 +992,37 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
 <span class="normal">194</span>
 <span class="normal">195</span>
 <span class="normal">196</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">StepResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Execute one step with all four verification gates.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Execute one step with all four verification gates."""</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">StepResult</span><span class="p">()</span>
     <span class="n">model_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_normalize_model_output</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="p">))</span>
 
     <span class="c1"># Gate 1: Intent</span>
-    <span class="n">result</span><span class="o">.</span><span class="n">thought</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">[</span><span class="s2">&quot;thought&quot;</span><span class="p">]</span>
-    <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">[</span><span class="s2">&quot;action&quot;</span><span class="p">]</span>
-    <span class="n">result</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">[</span><span class="s2">&quot;done&quot;</span><span class="p">]</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">thought</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">[</span><span class="s2">"thought"</span><span class="p">]</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">[</span><span class="s2">"action"</span><span class="p">]</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">done</span> <span class="o">=</span> <span class="n">model_output</span><span class="p">[</span><span class="s2">"done"</span><span class="p">]</span>
     <span class="n">result</span><span class="o">.</span><span class="n">intent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_intent</span><span class="p">(</span><span class="n">model_output</span><span class="p">)</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_merge_scope_from_intent</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">intent</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">require_intent</span> <span class="ow">and</span> <span class="n">result</span><span class="o">.</span><span class="n">intent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">&quot;INTENT REQUIRED: declare success criteria before acting.&quot;</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;No success criteria declared before action&quot;</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">"INTENT REQUIRED: declare success criteria before acting."</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"No success criteria declared before action"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_record_step</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span>
 
     <span class="c1"># Gate 2: Action review</span>
     <span class="n">result</span><span class="o">.</span><span class="n">action_review</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_review_action</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">action</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">action_review</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;proceed&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">&quot;ACTION BLOCKED: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">action_review</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;concerns&quot;</span><span class="p">,</span> <span class="p">[]))</span>
+    <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">action_review</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"proceed"</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">"ACTION BLOCKED: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">action_review</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"concerns"</span><span class="p">,</span> <span class="p">[]))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_record_step</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">action</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">done</span><span class="p">:</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">&quot;COMPLETION REQUESTED WITHOUT ACTION: provide fresh evidence before stopping.&quot;</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Completion requested without executing a verifiable action&quot;</span><span class="p">)</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">"COMPLETION REQUESTED WITHOUT ACTION: provide fresh evidence before stopping."</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Completion requested without executing a verifiable action"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">&quot;NO ACTION PROPOSED: planning is allowed, but no evidence was gathered.&quot;</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;No action proposed&quot;</span><span class="p">)</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">=</span> <span class="s2">"NO ACTION PROPOSED: planning is allowed, but no evidence was gathered."</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"No action proposed"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_record_step</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">result</span>
 
@@ -1044,12 +1044,12 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
     <span class="n">result</span><span class="o">.</span><span class="n">claims</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_claims</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">thought</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">evidence</span><span class="p">)</span>
     <span class="n">ungrounded</span> <span class="o">=</span> <span class="p">[</span><span class="n">claim</span> <span class="k">for</span> <span class="n">claim</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">claims</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">claim</span><span class="o">.</span><span class="n">is_grounded</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">ungrounded</span><span class="p">:</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Ungrounded claims: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">claim</span><span class="o">.</span><span class="n">subject</span> <span class="k">for</span> <span class="n">claim</span> <span class="ow">in</span> <span class="n">ungrounded</span><span class="p">))</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Ungrounded claims: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">claim</span><span class="o">.</span><span class="n">subject</span> <span class="k">for</span> <span class="n">claim</span> <span class="ow">in</span> <span class="n">ungrounded</span><span class="p">))</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">_mark_verified_scope_items</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">evidence</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">intent</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="p">:</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">VERIFICATION GAPS: &quot;</span> <span class="o">+</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="p">)</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">observation</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">VERIFICATION GAPS: "</span> <span class="o">+</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span><span class="p">)</span>
 
     <span class="n">result</span><span class="o">.</span><span class="n">verified</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">result</span><span class="o">.</span><span class="n">verification_gaps</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">_record_step</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
@@ -1097,8 +1097,8 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
 <span class="normal">216</span>
 <span class="normal">217</span>
 <span class="normal">218</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">problem</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">StepResult</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the agent until it produces a verified terminal state.&quot;&quot;&quot;</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">begin_session</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">problem</span><span class="p">}])</span>
+<span class="w">    </span><span class="sd">"""Run the agent until it produces a verified terminal state."""</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">begin_session</span><span class="p">(</span><span class="n">problem</span><span class="p">,</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">problem</span><span class="p">}])</span>
 
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">max_steps</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
@@ -1111,7 +1111,7 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
         <span class="n">unverified</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scope_items</span> <span class="k">if</span> <span class="n">item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_verified_items</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">unverified</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">&quot;Run complete with unverified scope items: </span><span class="si">%s</span><span class="s2"> (coverage: </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">)&quot;</span><span class="p">,</span>
+                <span class="s2">"Run complete with unverified scope items: </span><span class="si">%s</span><span class="s2"> (coverage: </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2">)"</span><span class="p">,</span>
                 <span class="n">unverified</span><span class="p">,</span>
                 <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_verified_items</span><span class="p">),</span>
                 <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_scope_items</span><span class="p">),</span>
@@ -1185,7 +1185,7 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
 
 
 <h2 id="glmagent.agent.ExecutionResult" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">ExecutionResult</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">exit_code</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timed_out</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">())</span></code>
+              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">ExecutionResult</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">stdout</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">exit_code</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">timed_out</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">())</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -1256,7 +1256,7 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
 
 
 <h2 id="glmagent.agent.StepResult" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">StepResult</span><span class="p">(</span><span class="n">thought</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">observation</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">execution_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">done</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">intent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">action_review</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">execution</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">evidence</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">claims</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">verification_gaps</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">verified</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">agent</span><span class="o">.</span><span class="n">StepResult</span><span class="p">(</span><span class="n">thought</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">observation</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">execution_time</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">done</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">intent</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">action_review</span><span class="o">=</span><span class="nb">dict</span><span class="p">(),</span> <span class="n">execution</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">evidence</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">claims</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">verification_gaps</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">verified</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -1349,10 +1349,10 @@ four gates and <code>run()</code> only accepts a terminal result once it is veri
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,7 +29,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -1060,7 +1060,7 @@ COMPARATIVE: Before/after comparison confirms change took effect</p>
 
 
 <h2 id="glmagent.verification.extract_evidence" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">verification</span><span class="o">.</span><span class="n">extract_evidence</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">&#39;command_output&#39;</span><span class="p">,</span> <span class="n">scope_item</span><span class="o">=</span><span class="s1">&#39;unknown&#39;</span><span class="p">,</span> <span class="n">scope_items</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">verification</span><span class="o">.</span><span class="n">extract_evidence</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">'command_output'</span><span class="p">,</span> <span class="n">scope_item</span><span class="o">=</span><span class="s1">'unknown'</span><span class="p">,</span> <span class="n">scope_items</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 </h2>
 
@@ -1111,11 +1111,11 @@ COMPARATIVE: Before/after comparison confirms change took effect</p>
 <span class="normal">249</span>
 <span class="normal">250</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">extract_evidence</span><span class="p">(</span>
     <span class="n">observation</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;command_output&quot;</span><span class="p">,</span>
-    <span class="n">scope_item</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;unknown&quot;</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"command_output"</span><span class="p">,</span>
+    <span class="n">scope_item</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"unknown"</span><span class="p">,</span>
     <span class="n">scope_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Evidence</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract structured evidence from command observation.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Extract structured evidence from command observation."""</span>
     <span class="n">now</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">UTC</span><span class="p">)</span>
     <span class="n">latest_ts</span> <span class="o">=</span> <span class="n">extract_latest_timestamp</span><span class="p">(</span><span class="n">observation</span><span class="p">)</span>
     <span class="n">level</span> <span class="o">=</span> <span class="n">classify_evidence_level</span><span class="p">(</span><span class="n">observation</span><span class="p">)</span>
@@ -1124,17 +1124,17 @@ COMPARATIVE: Before/after comparison confirms change took effect</p>
 
     <span class="n">requested_scope_items</span> <span class="o">=</span> <span class="n">_normalize_scope_items</span><span class="p">(</span><span class="n">scope_items</span> <span class="ow">or</span> <span class="p">[</span><span class="n">scope_item</span><span class="p">])</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">requested_scope_items</span><span class="p">:</span>
-        <span class="n">requested_scope_items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;unknown&quot;</span><span class="p">]</span>
+        <span class="n">requested_scope_items</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"unknown"</span><span class="p">]</span>
 
     <span class="n">mentioned_scope_items</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">item</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">requested_scope_items</span>
-        <span class="k">if</span> <span class="n">item</span> <span class="o">!=</span> <span class="s2">&quot;unknown&quot;</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">item</span><span class="p">),</span> <span class="n">observation</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">item</span> <span class="o">!=</span> <span class="s2">"unknown"</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">item</span><span class="p">),</span> <span class="n">observation</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">)</span>
     <span class="p">]</span>
 
     <span class="n">evidence_scope_items</span> <span class="o">=</span> <span class="n">mentioned_scope_items</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">evidence_scope_items</span><span class="p">:</span>
-        <span class="n">evidence_scope_items</span> <span class="o">=</span> <span class="n">requested_scope_items</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">requested_scope_items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">[</span><span class="s2">&quot;unknown&quot;</span><span class="p">]</span>
+        <span class="n">evidence_scope_items</span> <span class="o">=</span> <span class="n">requested_scope_items</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">requested_scope_items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">[</span><span class="s2">"unknown"</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="p">[</span>
         <span class="n">Evidence</span><span class="p">(</span>
@@ -1178,7 +1178,7 @@ COMPARATIVE: Before/after comparison confirms change took effect</p>
 <span class="normal">157</span>
 <span class="normal">158</span>
 <span class="normal">159</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">extract_latest_timestamp</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract the most recent timestamp from text.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Extract the most recent timestamp from text."""</span>
     <span class="n">timestamps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">datetime</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">TIMESTAMP_PATTERNS</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
@@ -1257,48 +1257,48 @@ COMPARATIVE: Before/after comparison confirms change took effect</p>
 <span class="normal">208</span>
 <span class="normal">209</span>
 <span class="normal">210</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_evidence_level</span><span class="p">(</span><span class="n">observation</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">EvidenceLevel</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Classify the evidence level based on observation content.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Classify the evidence level based on observation content."""</span>
     <span class="n">comparative_indicators</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="sa">r</span><span class="s2">&quot;^diff --git\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;^\+\+\+ .+$&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;^--- .+$&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\bbefore\b.+\bafter\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\bchanged files?\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\bpatch(?:ed)?\b&quot;</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"^diff --git\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"^\+\+\+ .+$"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"^--- .+$"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\bbefore\b.+\bafter\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\bchanged files?\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\bpatch(?:ed)?\b"</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">comparative_indicators</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">observation</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span> <span class="o">|</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">EvidenceLevel</span><span class="o">.</span><span class="n">COMPARATIVE</span>
 
     <span class="n">functional_indicators</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="sa">r</span><span class="s2">&quot;\btests?\b.*\bpassed\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\bpytest\b.*\bpassed\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\bbuild\b.*\b(?:passed|succeeded|successful)\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\blint\b.*\b(?:passed|clean)\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\btypecheck\b.*\bpassed\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\ball checks passed\b&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;\bproof\s+(?:completed|finished|submitted)\b&quot;</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\btests?\b.*\bpassed\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\bpytest\b.*\bpassed\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\bbuild\b.*\b(?:passed|succeeded|successful)\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\blint\b.*\b(?:passed|clean)\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\btypecheck\b.*\bpassed\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\ball checks passed\b"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\bproof\s+(?:completed|finished|submitted)\b"</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">functional_indicators</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">observation</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">EvidenceLevel</span><span class="o">.</span><span class="n">FUNCTIONAL</span>
 
     <span class="n">behavioral_indicators</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="sa">r</span><span class="s2">&quot;\d+\s*ips&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;new\s+(?:peak|block|height)&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;connected\s+to\s+\d+\s+peers&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;synced\s+to\s+height&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;processed\s+\d+\s+requests?&quot;</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"\d+\s*ips"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"new\s+(?:peak|block|height)"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"connected\s+to\s+\d+\s+peers"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"synced\s+to\s+height"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"processed\s+\d+\s+requests?"</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">behavioral_indicators</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">observation</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">EvidenceLevel</span><span class="o">.</span><span class="n">BEHAVIORAL</span>
 
     <span class="n">indicator_patterns</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="sa">r</span><span class="s2">&quot;active\s*\(running\)&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;status:\s*(?:active|running|ok)&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;(?:no|0)\s+errors?&quot;</span><span class="p">,</span>
-        <span class="sa">r</span><span class="s2">&quot;exit code:\s*0&quot;</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"active\s*\(running\)"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"status:\s*(?:active|running|ok)"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"(?:no|0)\s+errors?"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"exit code:\s*0"</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="k">for</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">indicator_patterns</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">observation</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">IGNORECASE</span><span class="p">):</span>
@@ -1359,10 +1359,10 @@ COMPARATIVE: Before/after comparison confirms change took effect</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

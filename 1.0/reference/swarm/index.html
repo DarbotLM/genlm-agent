@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
       
 
@@ -1749,7 +1749,7 @@ rounds (<code>series in a parallel chain</code>).</p>
     <span class="n">model</span><span class="p">:</span> <span class="n">ReviewModel</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">policy</span><span class="p">:</span> <span class="n">ReviewPolicy</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ObservationalReviewer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a reviewer with the curated default panel of perspectives.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Build a reviewer with the curated default panel of perspectives."""</span>
     <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
         <span class="n">perspectives</span><span class="o">=</span><span class="n">default_review_panel</span><span class="p">(),</span>
         <span class="n">model</span><span class="o">=</span><span class="n">model</span> <span class="ow">or</span> <span class="n">HeuristicReviewModel</span><span class="p">(),</span>
@@ -1784,7 +1784,7 @@ rounds (<code>series in a parallel chain</code>).</p>
 <span class="normal">114</span>
 <span class="normal">115</span>
 <span class="normal">116</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">review</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ReviewTarget</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n">ReviewMode</span> <span class="o">=</span> <span class="n">ReviewMode</span><span class="o">.</span><span class="n">PARALLEL</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ChainResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Review a target using the requested execution mode.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Review a target using the requested execution mode."""</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">ReviewMode</span><span class="o">.</span><span class="n">PARALLEL</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_wrap_round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">review_parallel</span><span class="p">(</span><span class="n">target</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">mode</span> <span class="o">==</span> <span class="n">ReviewMode</span><span class="o">.</span><span class="n">SERIES</span><span class="p">:</span>
@@ -1815,8 +1815,8 @@ rounds (<code>series in a parallel chain</code>).</p>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">118</span>
 <span class="normal">119</span>
 <span class="normal">120</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">review_parallel</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ReviewTarget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RoundResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run all perspectives concurrently in a single round.&quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">ReviewRound</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_reviewers</span><span class="p">(),</span> <span class="n">policy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;parallel-round&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Run all perspectives concurrently in a single round."""</span>
+    <span class="k">return</span> <span class="n">ReviewRound</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_reviewers</span><span class="p">(),</span> <span class="n">policy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"parallel-round"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1846,9 +1846,9 @@ rounds (<code>series in a parallel chain</code>).</p>
 <span class="normal">126</span>
 <span class="normal">127</span>
 <span class="normal">128</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">review_series</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ReviewTarget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ChainResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run each perspective in series so each sees the prior verdicts.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run each perspective in series so each sees the prior verdicts."""</span>
     <span class="n">rounds</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">ReviewRound</span><span class="p">([</span><span class="n">reviewer</span><span class="p">],</span> <span class="n">policy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;series-</span><span class="si">{</span><span class="n">reviewer</span><span class="o">.</span><span class="n">perspective</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">ReviewRound</span><span class="p">([</span><span class="n">reviewer</span><span class="p">],</span> <span class="n">policy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"series-</span><span class="si">{</span><span class="n">reviewer</span><span class="o">.</span><span class="n">perspective</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">reviewer</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reviewers</span><span class="p">()</span>
     <span class="p">]</span>
     <span class="k">return</span> <span class="n">ReviewChain</span><span class="p">(</span><span class="n">rounds</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
@@ -1895,13 +1895,13 @@ rounds (<code>series in a parallel chain</code>).</p>
     <span class="n">target</span><span class="p">:</span> <span class="n">ReviewTarget</span><span class="p">,</span>
     <span class="n">groups</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">ReviewPerspective</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ChainResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run a serial chain of parallel rounds over grouped perspectives.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run a serial chain of parallel rounds over grouped perspectives."""</span>
     <span class="n">resolved_groups</span> <span class="o">=</span> <span class="n">groups</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_default_groups</span><span class="p">()</span>
     <span class="n">rounds</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">ReviewRound</span><span class="p">(</span>
             <span class="p">[</span><span class="n">ReviewerAgent</span><span class="p">(</span><span class="n">perspective</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">)</span> <span class="k">for</span> <span class="n">perspective</span> <span class="ow">in</span> <span class="n">group</span><span class="p">],</span>
             <span class="n">policy</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">policy</span><span class="p">,</span>
-            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;chain-round-</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"chain-round-</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">resolved_groups</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">group</span>
@@ -2055,7 +2055,7 @@ rounds (<code>series in a parallel chain</code>).</p>
 <span class="normal">79</span>
 <span class="normal">80</span>
 <span class="normal">81</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">ReviewTarget</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ChainResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run each round in series, threading prior verdicts forward.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run each round in series, threading prior verdicts forward."""</span>
     <span class="n">accumulated</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReviewVerdict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">round_results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">RoundResult</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">stopped_early</span> <span class="o">=</span> <span class="kc">False</span>
@@ -2102,7 +2102,7 @@ rounds (<code>series in a parallel chain</code>).</p>
 
 
 <h2 id="glmagent.swarm.ReviewRound" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewRound</span><span class="p">(</span><span class="n">reviewers</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">ReviewPolicy</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;review-round&#39;</span><span class="p">)</span></code>
+              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewRound</span><span class="p">(</span><span class="n">reviewers</span><span class="p">,</span> <span class="n">policy</span><span class="o">=</span><span class="n">ReviewPolicy</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s1">'review-round'</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -2171,7 +2171,7 @@ rounds (<code>series in a parallel chain</code>).</p>
     <span class="n">prior_verdicts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReviewVerdict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">round_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RoundResult</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run every reviewer against the target and aggregate the verdicts.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Run every reviewer against the target and aggregate the verdicts."""</span>
     <span class="n">prior</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">prior_verdicts</span> <span class="ow">or</span> <span class="p">[])</span>
     <span class="n">verdicts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dispatch</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">prior</span><span class="p">,</span> <span class="n">round_index</span><span class="p">)</span>
     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_aggregate</span><span class="p">(</span><span class="n">verdicts</span><span class="p">,</span> <span class="n">round_index</span><span class="p">)</span>
@@ -2253,7 +2253,7 @@ rounds (<code>series in a parallel chain</code>).</p>
 <span class="normal">27</span>
 <span class="normal">28</span>
 <span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">approves</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">approvals</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">total</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">blockers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReviewFinding</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Decide whether a round&#39;s verdicts amount to approval.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Decide whether a round's verdicts amount to approval."""</span>
     <span class="k">if</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">True</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">block_on_blocker</span> <span class="ow">and</span> <span class="n">blockers</span><span class="p">:</span>
@@ -2354,7 +2354,7 @@ rounds (<code>series in a parallel chain</code>).</p>
     <span class="n">prior_verdicts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReviewVerdict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">round_index</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ReviewVerdict</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Produce this reviewer&#39;s verdict on the target.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Produce this reviewer's verdict on the target."""</span>
     <span class="n">prior</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">prior_verdicts</span> <span class="ow">or</span> <span class="p">[])</span>
     <span class="n">request</span> <span class="o">=</span> <span class="n">ReviewRequest</span><span class="p">(</span>
         <span class="n">perspective</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">perspective</span><span class="p">,</span>
@@ -2500,17 +2500,17 @@ which keeps swarm review reproducible and testable.</p>
 <span class="normal">138</span>
 <span class="normal">139</span>
 <span class="normal">140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">review</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">:</span> <span class="n">ReviewRequest</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Challenge the target according to the perspective&#39;s lens.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Challenge the target according to the perspective's lens."""</span>
     <span class="n">handler</span> <span class="o">=</span> <span class="n">_LENS_HANDLERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">perspective</span><span class="o">.</span><span class="n">lens</span><span class="p">,</span> <span class="n">_lens_grounding</span><span class="p">)</span>
     <span class="n">findings</span> <span class="o">=</span> <span class="n">handler</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
-    <span class="n">max_severity</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">finding</span><span class="p">[</span><span class="s2">&quot;severity&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">finding</span> <span class="ow">in</span> <span class="n">findings</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">max_severity</span> <span class="o">=</span> <span class="nb">max</span><span class="p">((</span><span class="n">finding</span><span class="p">[</span><span class="s2">"severity"</span><span class="p">]</span> <span class="k">for</span> <span class="n">finding</span> <span class="ow">in</span> <span class="n">findings</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="n">approved</span><span class="p">,</span> <span class="n">confidence</span> <span class="o">=</span> <span class="n">_verdict_from_severity</span><span class="p">(</span><span class="n">max_severity</span><span class="p">)</span>
     <span class="n">rationale</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rationale</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">perspective</span><span class="p">,</span> <span class="n">findings</span><span class="p">,</span> <span class="n">approved</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span>
-        <span class="s2">&quot;approved&quot;</span><span class="p">:</span> <span class="n">approved</span><span class="p">,</span>
-        <span class="s2">&quot;confidence&quot;</span><span class="p">:</span> <span class="n">confidence</span><span class="p">,</span>
-        <span class="s2">&quot;rationale&quot;</span><span class="p">:</span> <span class="n">rationale</span><span class="p">,</span>
-        <span class="s2">&quot;findings&quot;</span><span class="p">:</span> <span class="n">findings</span><span class="p">,</span>
+        <span class="s2">"approved"</span><span class="p">:</span> <span class="n">approved</span><span class="p">,</span>
+        <span class="s2">"confidence"</span><span class="p">:</span> <span class="n">confidence</span><span class="p">,</span>
+        <span class="s2">"rationale"</span><span class="p">:</span> <span class="n">rationale</span><span class="p">,</span>
+        <span class="s2">"findings"</span><span class="p">:</span> <span class="n">findings</span><span class="p">,</span>
     <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -2647,20 +2647,20 @@ which keeps swarm review reproducible and testable.</p>
 <span class="normal">55</span>
 <span class="normal">56</span>
 <span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render the perspective into a model-facing system prompt.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Render the perspective into a model-facing system prompt."""</span>
     <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="sa">f</span><span class="s2">&quot;You are the &#39;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; reviewer in an observational review swarm.&quot;</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;Challenge lens: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lens</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;Core challenge: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">challenge</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;Minimum acceptable evidence level: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min_evidence_level</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"You are the '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">' reviewer in an observational review swarm."</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"Challenge lens: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lens</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"Core challenge: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">challenge</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"Minimum acceptable evidence level: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">min_evidence_level</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
     <span class="p">]</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Focus areas: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">))</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Focus areas: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">focus</span><span class="p">))</span>
     <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-        <span class="s2">&quot;Raise findings with severity blocker, major, minor, or info. &quot;</span>
-        <span class="s2">&quot;Approve only if the observation withstands your challenge.&quot;</span>
+        <span class="s2">"Raise findings with severity blocker, major, minor, or info. "</span>
+        <span class="s2">"Approve only if the observation withstands your challenge."</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2731,7 +2731,7 @@ angle of attack for the perspective.</p>
 
 
 <h2 id="glmagent.swarm.ReviewTarget" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewTarget</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">observation</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">claims</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">evidence</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">scope_items</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">recency_window_seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">())</span></code>
+              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewTarget</span><span class="p">(</span><span class="n">subject</span><span class="p">,</span> <span class="n">observation</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">claims</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">evidence</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">scope_items</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">recency_window_seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="nb">dict</span><span class="p">())</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -2771,7 +2771,7 @@ angle of attack for the perspective.</p>
 
 
 <h3 id="glmagent.swarm.ReviewTarget.from_observation" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">from_observation</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s1">&#39;observation&#39;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">scope_items</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">&#39;review&#39;</span><span class="p">,</span> <span class="n">recency_window_seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">from_observation</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s1">'observation'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">scope_items</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s1">'review'</span><span class="p">,</span> <span class="n">recency_window_seconds</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
@@ -2814,16 +2814,16 @@ angle of attack for the perspective.</p>
     <span class="bp">cls</span><span class="p">,</span>
     <span class="n">observation</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
-    <span class="n">subject</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;observation&quot;</span><span class="p">,</span>
-    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">subject</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"observation"</span><span class="p">,</span>
+    <span class="n">action</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="n">scope_items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;review&quot;</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"review"</span><span class="p">,</span>
     <span class="n">recency_window_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">300</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ReviewTarget</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a target from raw observation text, extracting evidence.&quot;&quot;&quot;</span>
-    <span class="n">requested</span> <span class="o">=</span> <span class="n">scope_items</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">&quot;unknown&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Build a target from raw observation text, extracting evidence."""</span>
+    <span class="n">requested</span> <span class="o">=</span> <span class="n">scope_items</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"unknown"</span><span class="p">]</span>
     <span class="n">evidence</span> <span class="o">=</span> <span class="n">extract_evidence</span><span class="p">(</span><span class="n">observation</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">scope_items</span><span class="o">=</span><span class="n">requested</span><span class="p">)</span>
-    <span class="n">meaningful_scope</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">requested</span> <span class="k">if</span> <span class="n">item</span> <span class="o">!=</span> <span class="s2">&quot;unknown&quot;</span><span class="p">]</span>
+    <span class="n">meaningful_scope</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">requested</span> <span class="k">if</span> <span class="n">item</span> <span class="o">!=</span> <span class="s2">"unknown"</span><span class="p">]</span>
     <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
         <span class="n">subject</span><span class="o">=</span><span class="n">subject</span><span class="p">,</span>
         <span class="n">observation</span><span class="o">=</span><span class="n">observation</span><span class="p">,</span>
@@ -2875,17 +2875,17 @@ angle of attack for the perspective.</p>
 <span class="normal">144</span>
 <span class="normal">145</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@classmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">from_step</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">subject</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ReviewTarget</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build a target from an agent ``StepResult`` or ``TaskStepResult``.&quot;&quot;&quot;</span>
-    <span class="n">intent</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">&quot;intent&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-    <span class="n">scope_items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="s2">&quot;scope_items&quot;</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[])</span>
-    <span class="n">recency</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="s2">&quot;recency_window_seconds&quot;</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
-    <span class="n">resolved_subject</span> <span class="o">=</span> <span class="n">subject</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="s2">&quot;goal&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;agent-step&quot;</span>
+<span class="w">    </span><span class="sd">"""Build a target from an agent ``StepResult`` or ``TaskStepResult``."""</span>
+    <span class="n">intent</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">"intent"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">scope_items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="s2">"scope_items"</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[])</span>
+    <span class="n">recency</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="s2">"recency_window_seconds"</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+    <span class="n">resolved_subject</span> <span class="o">=</span> <span class="n">subject</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">intent</span><span class="p">,</span> <span class="s2">"goal"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"agent-step"</span>
     <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span>
         <span class="n">subject</span><span class="o">=</span><span class="n">resolved_subject</span><span class="p">,</span>
-        <span class="n">observation</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">&quot;observation&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span>
-        <span class="n">action</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">&quot;action&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span>
-        <span class="n">claims</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">&quot;claims&quot;</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[]),</span>
-        <span class="n">evidence</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">&quot;evidence&quot;</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[]),</span>
+        <span class="n">observation</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">"observation"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="n">action</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">"action"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+        <span class="n">claims</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">"claims"</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[]),</span>
+        <span class="n">evidence</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="s2">"evidence"</span><span class="p">,</span> <span class="p">[])</span> <span class="ow">or</span> <span class="p">[]),</span>
         <span class="n">scope_items</span><span class="o">=</span><span class="n">scope_items</span><span class="p">,</span>
         <span class="n">recency_window_seconds</span><span class="o">=</span><span class="n">recency</span><span class="p">,</span>
     <span class="p">)</span>
@@ -2932,26 +2932,26 @@ angle of attack for the perspective.</p>
 <span class="normal">165</span>
 <span class="normal">166</span>
 <span class="normal">167</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render the target into prompt-friendly review context.&quot;&quot;&quot;</span>
-    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;Subject: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">subject</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""Render the target into prompt-friendly review context."""</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"Subject: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">subject</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">action</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Proposed action: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">action</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Proposed action: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">action</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">scope_items</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Scope items: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scope_items</span><span class="p">))</span>
-    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Recency window (seconds): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">recency_window_seconds</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Observation:&quot;</span><span class="p">)</span>
-    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observation</span> <span class="ow">or</span> <span class="s2">&quot;(empty)&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Scope items: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scope_items</span><span class="p">))</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Recency window (seconds): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">recency_window_seconds</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Observation:"</span><span class="p">)</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">observation</span> <span class="ow">or</span> <span class="s2">"(empty)"</span><span class="p">)</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">claims</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Claims:&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Claims:"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">claim</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">claims</span><span class="p">:</span>
-            <span class="n">state</span> <span class="o">=</span> <span class="s2">&quot;grounded&quot;</span> <span class="k">if</span> <span class="n">claim</span><span class="o">.</span><span class="n">is_grounded</span> <span class="k">else</span> <span class="s2">&quot;UNGROUNDED&quot;</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- </span><span class="si">{</span><span class="n">claim</span><span class="o">.</span><span class="n">subject</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">]&quot;</span><span class="p">)</span>
+            <span class="n">state</span> <span class="o">=</span> <span class="s2">"grounded"</span> <span class="k">if</span> <span class="n">claim</span><span class="o">.</span><span class="n">is_grounded</span> <span class="k">else</span> <span class="s2">"UNGROUNDED"</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">claim</span><span class="o">.</span><span class="n">subject</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span><span class="p">:</span>
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Evidence:&quot;</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Evidence:"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">evidence</span><span class="p">:</span>
-            <span class="n">age</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">age_seconds</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s&quot;</span> <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">age_seconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">&quot;n/a&quot;</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- </span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">scope_item</span><span class="si">}</span><span class="s2">: level=</span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> age=</span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ref=</span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">reference</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+            <span class="n">age</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">age_seconds</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s"</span> <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">age_seconds</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"n/a"</span>
+            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"- </span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">scope_item</span><span class="si">}</span><span class="s2">: level=</span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2"> age=</span><span class="si">{</span><span class="n">age</span><span class="si">}</span><span class="s2"> ref=</span><span class="si">{</span><span class="n">entry</span><span class="o">.</span><span class="n">reference</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2971,7 +2971,7 @@ angle of attack for the perspective.</p>
 
 
 <h2 id="glmagent.swarm.ReviewVerdict" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewVerdict</span><span class="p">(</span><span class="n">perspective</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">approved</span><span class="p">,</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">rationale</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">findings</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">round_index</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
+              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewVerdict</span><span class="p">(</span><span class="n">perspective</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">approved</span><span class="p">,</span> <span class="n">confidence</span><span class="p">,</span> <span class="n">rationale</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">findings</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">round_index</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -3092,7 +3092,7 @@ angle of attack for the perspective.</p>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">88</span>
 <span class="normal">89</span>
 <span class="normal">90</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render the verdict into JSON-safe data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Render the verdict into JSON-safe data."""</span>
     <span class="k">return</span> <span class="n">to_json_compatible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3113,7 +3113,7 @@ angle of attack for the perspective.</p>
 
 
 <h2 id="glmagent.swarm.ReviewFinding" class="doc doc-heading">
-              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewFinding</span><span class="p">(</span><span class="n">perspective</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">summary</span><span class="p">,</span> <span class="n">challenge</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">evidence_refs</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">scope_item</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+              <code class="highlight language-python"><span class="n">glmagent</span><span class="o">.</span><span class="n">swarm</span><span class="o">.</span><span class="n">ReviewFinding</span><span class="p">(</span><span class="n">perspective</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">summary</span><span class="p">,</span> <span class="n">challenge</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">evidence_refs</span><span class="o">=</span><span class="nb">list</span><span class="p">(),</span> <span class="n">scope_item</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
@@ -3168,7 +3168,7 @@ angle of attack for the perspective.</p>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">54</span>
 <span class="normal">55</span>
 <span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render the finding into JSON-safe data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Render the finding into JSON-safe data."""</span>
     <span class="k">return</span> <span class="n">to_json_compatible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3316,7 +3316,7 @@ most severe and <code>INFO</code> the least.</p>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">49</span>
 <span class="normal">50</span>
 <span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render the round result into JSON-safe data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Render the round result into JSON-safe data."""</span>
     <span class="k">return</span> <span class="n">to_json_compatible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3392,7 +3392,7 @@ most severe and <code>INFO</code> the least.</p>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">41</span>
 <span class="normal">42</span>
 <span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Render the chain result into JSON-safe data.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Render the chain result into JSON-safe data."""</span>
     <span class="k">return</span> <span class="n">to_json_compatible</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
@@ -3434,7 +3434,7 @@ most severe and <code>INFO</code> the least.</p>
 <span class="normal">133</span>
 <span class="normal">134</span>
 <span class="normal">135</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">default_review_panel</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">ReviewPerspective</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a curated panel of uniquely challenging perspectives.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Return a curated panel of uniquely challenging perspectives."""</span>
     <span class="k">return</span> <span class="p">[</span>
         <span class="n">skeptic</span><span class="p">(),</span>
         <span class="n">freshness_auditor</span><span class="p">(),</span>
@@ -3497,10 +3497,10 @@ most severe and <code>INFO</code> the least.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
